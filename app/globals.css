@@ -262,3 +262,196 @@ body{background:radial-gradient(ellipse at 50% -20%,#292115 0,transparent 42%),v
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile containment + touch-rotatable photoreal vial */
+.hero-art{width:100%;max-width:100%;min-width:0;overflow:hidden;contain:paint}
+.hero-vial-photo{
+ position:absolute;z-index:4;left:24%;top:7%;height:82%;width:auto;max-width:43%;
+ object-fit:contain;object-position:center;filter:drop-shadow(0 24px 28px #000b) drop-shadow(0 0 18px #d8b77720);
+ cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;
+ transform-style:preserve-3d;transition:filter .25s ease;
+}
+.hero-vial-photo:active{cursor:grabbing;filter:drop-shadow(0 28px 34px #000c) drop-shadow(0 0 24px #d8b77735)}
+@media(max-width:700px){
+ .hero{width:100%;padding-inline:18px;box-sizing:border-box}
+ .hero-art{width:100%;height:clamp(360px,112vw,470px);max-width:100%;margin-top:18px;margin-bottom:-35px;transform:none;overflow:hidden}
+ .hero-vial-photo{left:20%;top:5%;height:82%;max-width:45%}
+ .hero-box{right:2%;top:25%;width:clamp(126px,34vw,155px);height:clamp(195px,55vw,225px)}
+ .hero-pedestal{left:4%;width:88%;max-width:340px;bottom:34px}
+ .hero-halo{width:min(360px,92vw);height:min(360px,92vw)}
+ .hero-orbit.orbit-a{width:145%;height:56%}
+ .hero-orbit.orbit-b{width:125%;height:48%}
+ .energy-ring.ring-c{width:78vw;height:78vw}
+ .energy-ring.ring-d{width:95vw;height:95vw}
+ .hero-art-caption{left:5px;right:5px;font-size:5px;letter-spacing:1px}
+ .hero-bottom{position:static;margin-top:18px}
+ .ticker{width:100%;max-width:100vw}
+ .site{width:100%;max-width:100%;overflow-x:clip}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .hero-art{width:100%;overflow:hidden;transform:none}
+ .hero-vial-photo{left:19%;height:78%;max-width:46%}
+}
+
+
+/* V3 — mobile-first hero, branded physical vial and drag interaction */
+.hero-art{width:100%;max-width:100%;min-width:0;overflow:hidden;contain:layout paint}
+.hero-vial-interactive{
+ position:absolute;z-index:5;left:23%;top:6%;height:84%;aspect-ratio:663/1424;width:auto;
+ max-width:48%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+ transform-style:preserve-3d;transform-origin:50% 50%;
+}
+.hero-vial-interactive:active{cursor:grabbing}
+.hero-vial-photo{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain;pointer-events:none;filter:drop-shadow(0 24px 28px #000b) drop-shadow(0 0 18px #d8b77720);-webkit-user-drag:none}
+.vial-brand-print{
+ position:absolute;left:9%;right:9%;top:61%;height:15%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px;color:#e5c783;text-align:center;
+ text-shadow:0 1px 4px #000,0 0 9px #d9b97930;pointer-events:none;
+}
+.vial-brand-crown{font:20px/1 Georgia,serif;color:#d9b979;margin-bottom:3px}
+.vial-brand-print strong{font:600 clamp(10px,1.6vw,16px)/1.1 'Cormorant Garamond',serif;letter-spacing:2px;white-space:nowrap}
+.vial-brand-print small{font:500 6px/1.4 'Manrope',sans-serif;letter-spacing:3px}
+.vial-brand-print i{font:normal 4px/1.5 'Manrope',sans-serif;letter-spacing:1px;color:#b9a47c;margin-top:5px}
+@media(max-width:700px){
+ .shell{width:calc(100% - 32px)}
+ .hero{width:100%;padding-inline:16px;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch}
+ .hero-copy{width:100%;min-width:0}
+ .hero h1{font-size:clamp(58px,15vw,86px);letter-spacing:-2.5px;line-height:.86;overflow-wrap:anywhere}
+ .hero-lede{max-width:100%;font-size:12px}
+ .hero-ctas{align-items:flex-start;gap:14px}
+ .hero-art{width:100%;height:clamp(350px,105vw,440px);max-width:100%;margin:22px 0 -18px;transform:none;overflow:hidden}
+ .hero-vial-interactive{left:16%;top:4%;height:85%;max-width:50%}
+ .vial-brand-print{top:61%;height:15%}
+ .vial-brand-crown{font-size:17px}
+ .vial-brand-print strong{font-size:clamp(10px,3.1vw,14px);letter-spacing:1.7px}
+ .vial-brand-print small{font-size:5px;letter-spacing:2px}
+ .vial-brand-print i{font-size:3.5px}
+ .hero-box{right:0;top:24%;width:clamp(112px,32vw,145px);height:clamp(180px,51vw,215px)}
+ .hero-pedestal{left:3%;width:94%;max-width:none;bottom:30px}
+ .hero-halo{width:min(330px,88vw);height:min(330px,88vw)}
+ .hero-orbit.orbit-a{width:145%;height:55%}
+ .hero-orbit.orbit-b{width:125%;height:47%}
+ .energy-ring.ring-c{width:78vw;height:78vw}
+ .energy-ring.ring-d{width:95vw;height:95vw}
+ .hero-art-caption{left:4px;right:4px;bottom:-3px;font-size:5px;letter-spacing:.7px}
+ .hero-bottom{position:static;margin-top:16px}
+ .ticker{width:100%;max-width:100%;overflow:hidden}
+ .warehouse-head,.catalogue-head,.tracking-panel,.contact-grid{min-width:0}
+ .region-grid,.product-grid{width:100%;min-width:0}
+ .product-card{min-width:0}
+}
+@media(max-width:380px){
+ .hero-ctas{flex-direction:column;align-items:flex-start}
+ .hero-art{height:350px}
+ .hero-vial-interactive{left:12%;height:83%;max-width:53%}
+ .hero-box{right:-4%;width:116px;height:180px}
+ .hero-pedestal{width:98%;left:1%}
+ .vial-brand-print strong{font-size:10px;letter-spacing:1.2px}
+}
+
+
+/* ===== SHAH LAB catalogue-led layout inspired by Utherbio's information hierarchy =====
+   Hero remains unchanged. Below it, prioritize useful information and catalogue access. */
+.site{display:flex;flex-direction:column}
+.site>.announcement{order:0}
+.site>.header{order:1}
+.site>.hero{order:2}
+.site>.ticker{order:3}
+.site>#quality{order:4}
+.site>#catalogue{order:5}
+.site>#regions{order:6}
+.site>.statement{order:7}
+.site>#tracking{order:8}
+.site>#contact{order:9}
+.site>.footer{order:10}
+
+/* Compact information-led catalogue header */
+.catalogue{padding-top:58px;padding-bottom:68px;background:#0b0a08}
+.catalogue-head{margin-top:20px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
+.catalogue-head h2{font-size:clamp(42px,5vw,62px);line-height:.95}
+.catalogue-head>div:first-child>p{max-width:620px;font-size:12px;line-height:1.9}
+.catalogue-tools{min-width:min(440px,45%);gap:8px}
+.catalogue-meta{margin-top:24px;padding:13px 0;font-size:9px}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.product-card{display:grid;grid-template-columns:112px minmax(0,1fr);min-width:0;overflow:hidden;border-radius:3px;background:#11100d;border:1px solid rgba(217,185,121,.17);box-shadow:none}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0005}
+.product-visual{height:100%;min-height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#1b1812,#0a0908)}
+.product-glass{transform:scale(.7);transform-origin:center}
+.product-ref{font-size:7px;bottom:9px;left:9px}
+.product-info{padding:15px 13px;min-width:0}
+.product-category{font-size:7px;letter-spacing:1.3px}
+.product-info h3{font-size:19px;margin:8px 0}
+.product-info p{font-size:9px;line-height:1.65;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.product-details{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:9px 0;font-size:7px}
+.product-actions{gap:7px;align-items:center}
+.qty-control{height:31px}
+.add-button{font-size:7px;letter-spacing:.5px;gap:4px}
+.catalogue-note{margin-top:18px;padding:14px 16px}
+.catalogue-note p{font-size:9px;line-height:1.7}
+
+/* Region cards become concise reference information rather than a large hero-like section */
+.warehouse{padding-top:66px;padding-bottom:66px;background:#0e0d0b}
+.warehouse-head{margin-top:20px;gap:32px}
+.warehouse-head h2{font-size:clamp(40px,4.7vw,58px)}
+.region-grid{gap:9px}
+.region-card{min-height:135px;padding:16px}
+.region-card b{font-size:18px}
+.region-card small{font-size:9px;line-height:1.6}
+
+/* Lower information sections use tighter spacing and consistent content width */
+#quality.section,#tracking.section,#contact.section{padding-top:70px;padding-bottom:70px}
+.principle-grid{margin-top:32px;gap:14px}
+.principle{min-height:180px;padding:18px 18px 15px 0}
+.principle h3{font-size:24px;margin:30px 0 9px}
+.principle p{font-size:10px;line-height:1.8}
+.tracking-panel{margin-top:22px;padding:34px}
+.contact-grid{margin-top:22px}
+.footer{padding-top:25px;padding-bottom:22px}
+
+/* Persian typography and right-to-left card alignment */
+.site.rtl .product-card{direction:rtl}
+.site.rtl .product-info{text-align:right}
+.site.rtl .product-details{align-items:flex-start}
+.site.rtl .product-info h3{font-size:17px}
+.site.rtl .product-info p{font-size:10px}
+
+/* Mobile-first: compact, readable product rows; no horizontal overflow */
+@media(max-width:700px){
+ .catalogue{padding-top:48px;padding-bottom:48px}
+ .catalogue-head{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+ .catalogue-head h2{font-size:clamp(42px,11vw,56px)}
+ .catalogue-tools{min-width:0;width:100%;display:grid;grid-template-columns:1fr}
+ .catalogue-meta{margin-top:17px;padding:11px 0}
+ .product-grid{grid-template-columns:1fr;gap:10px}
+ .product-card{grid-template-columns:94px minmax(0,1fr);min-height:0}
+ .product-visual{min-height:172px}
+ .product-glass{transform:scale(.62)}
+ .product-info{padding:13px 12px}
+ .product-info h3{font-size:20px;margin:6px 0}
+ .product-info p{font-size:10px;line-height:1.7;-webkit-line-clamp:2}
+ .product-details{padding:8px 0;gap:4px;font-size:7px}
+ .product-actions{gap:6px;flex-wrap:wrap}
+ .add-button{font-size:7px}
+ .catalogue-note{padding:12px}
+ .warehouse{padding-top:50px;padding-bottom:50px}
+ .warehouse-head{display:block}
+ .warehouse-head h2{font-size:clamp(40px,11vw,54px)}
+ .region-grid{margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .region-card{min-height:128px;padding:13px}
+ .region-card b{font-size:17px}
+ #quality.section,#tracking.section,#contact.section{padding-top:52px;padding-bottom:52px}
+ .principle-grid{grid-template-columns:1fr;gap:5px;margin-top:24px}
+ .principle{min-height:0;padding:17px 10px 18px 0}
+ .principle h3{margin:19px 0 7px;font-size:23px}
+ .tracking-panel{padding:22px 17px}
+ .footer{padding-top:22px}
+}
+@media(max-width:370px){
+ .product-card{grid-template-columns:82px minmax(0,1fr)}
+ .product-info{padding:11px 9px}
+ .product-info h3{font-size:17px}
+ .product-actions{align-items:flex-start}
+ .qty-control{height:28px}
+ .add-button{white-space:normal}
+}

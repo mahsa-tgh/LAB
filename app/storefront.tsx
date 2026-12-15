@@ -1,6 +1,6 @@
  "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Menu, Search, ShieldCheck, FlaskConical, Globe2, PackageCheck, ClipboardList, FileCheck2, Plus, Minus, Send, X, ChevronDown, Sparkles, LockKeyhole } from "lucide-react";
 
 type Lang = "en" | "fa";
@@ -38,6 +38,7 @@ const copy = {
 };
 function rstyle(d:any){const root=document.documentElement;const en:any={'cormorant-manrope':"'Manrope',sans-serif",'playfair-inter':"'Manrope',sans-serif",'dm-sans':"'Manrope',sans-serif"};const fa:any={estedad:"'Estedad','Vazirmatn',sans-serif",vazirmatn:"'Vazirmatn',sans-serif",shabnam:"'Shabnam','Vazirmatn',sans-serif"};root.style.setProperty('--font-en',en[d.fontEn]||en['cormorant-manrope']);root.style.setProperty('--font-display',"'Cormorant Garamond',serif");root.style.setProperty('--font-fa',fa[d.fontFa]||fa.estedad);}
 export default function Storefront() {
+ const [vialAngle,setVialAngle]=useState(0); const vialDrag=useRef<{x:number;angle:number}|null>(null);
  const [lang,setLang]=useState<Lang>("en"); const [catalog,setCatalog]=useState(products); const [brandName,setBrandName]=useState("SHAH LAB"); const [siteConfig,setSiteConfig]=useState<any>({});
  const [region,setRegion]=useState("global"); const [query,setQuery]=useState(""); const [category,setCategory]=useState("all");
  const [quantities,setQuantities]=useState<Record<string,number>>({}); const [cartOpen,setCartOpen]=useState(false); const [mobileOpen,setMobileOpen]=useState(false);
@@ -77,7 +78,30 @@ export default function Storefront() {
     <div className="hero-halo"/><div className="hero-orbit orbit-a"/><div className="hero-orbit orbit-b"/><div className="energy-ring ring-c"/><div className="energy-ring ring-d"/><div className="orbit-particle particle-a"/><div className="orbit-particle particle-b"/><div className="orbit-particle particle-c"/>
     <div className="molecule molecule-a">⌬</div><div className="molecule molecule-b">⌬</div><div className="spark spark-a"/><div className="spark spark-b"/><div className="spark spark-c"/>
     <div className="hero-box"><div className="box-crown">♛</div><b>SHAH LAB</b><small>PEPTIDES</small><i>SCIENCE · QUALITY</i></div>
-    <div className="hero-vial"><div className="vial-cap"/><div className="vial-neck"/><div className="vial-body"><div className="vial-shine"/><div className="vial-label"><span>♛</span><b>SHAH LAB</b><i>PEPTIDES</i><small>SCIENCE · QUALITY</small></div></div><div className="vial-base"/></div>
+    <div
+      className="hero-vial-interactive"
+      style={{ transform: `perspective(900px) rotateY(${vialAngle}deg) rotateX(1deg)` }}
+      onPointerDown={(e)=>{e.currentTarget.setPointerCapture(e.pointerId);vialDrag.current={x:e.clientX,angle:vialAngle};}}
+      onPointerMove={(e)=>{if(vialDrag.current){const next=vialDrag.current.angle+(e.clientX-vialDrag.current.x)*0.55;setVialAngle(Math.max(-42,Math.min(42,next)));}}}
+      onPointerUp={()=>{vialDrag.current=null;}}
+      onPointerCancel={()=>{vialDrag.current=null;}}
+      onLostPointerCapture={()=>{vialDrag.current=null;}}
+      role="slider"
+      aria-label={rtl?"برای چرخاندن ویال انگشت را بکشید":"Drag to rotate the vial"}
+      aria-valuemin={-42}
+      aria-valuemax={42}
+      aria-valuenow={vialAngle}
+      tabIndex={0}
+      onKeyDown={(e)=>{if(e.key==="ArrowLeft")setVialAngle(v=>Math.max(-42,v-8));if(e.key==="ArrowRight")setVialAngle(v=>Math.min(42,v+8));}}
+    >
+      <img className="hero-vial-photo" src="/shah-lab-vial.png" alt="SHAH LAB glass vial" draggable={false}/>
+      <div className="vial-brand-print" aria-hidden="true">
+        <span className="vial-brand-crown">♛</span>
+        <strong>SHAH LAB</strong>
+        <small>PEPTIDES</small>
+        <i>SCIENCE · QUALITY</i>
+      </div>
+    </div>
     <div className="hero-pedestal"><span>SHAH LAB · EST. 2026</span></div>
     <div className="hero-art-caption"><span>01 / SHAH LAB OBJECT</span><span>FORM · SCIENCE · DETAIL</span></div>
    </div>

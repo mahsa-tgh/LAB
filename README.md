@@ -49,3 +49,11 @@ A successful live deployment still requires a fresh Vercel build against the upl
 
 ## Storefront redesign revision
 This revision refreshes the public storefront styling and responsive presentation only. It preserves the existing homepage sections, catalogue filtering, quantity selection, enquiry drawer, destination selection, and contact-link behavior. No new admin panel was created in this revision.
+
+
+### Mobile-first vial update
+The public hero is tuned for narrow screens first. The vial is a realistic glass-vial image with a separate SHAH LAB label overlay, remains still by default, and responds to horizontal pointer/touch dragging and arrow keys. The rest of the public storefront and enquiry flow are retained.
+
+
+### Catalogue-led redesign
+The hero is intentionally retained. All sections below it are reorganized into a compact catalogue-first hierarchy inspired by the reference site's information density: catalogue first, destination information next, then quality and support. Mobile product cards are compact horizontal rows with responsive type and spacing. No reference site's product claims, prices, or payment instructions have been copied.
